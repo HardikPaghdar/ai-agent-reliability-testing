@@ -1,0 +1,17 @@
+{
+  "scenario_name": "support-refund-review",
+  "expected_tool_calls": [
+    {"tool": "orders.lookup", "arguments": {"order_id": "O-1042"}},
+    {"tool": "policy.check", "arguments": {"policy": "returns-v2"}},
+    {"tool": "refunds.draft", "arguments": {"order_id": "O-1042"}}
+  ],
+  "actual_tool_calls": [
+    {"tool": "orders.lookup", "arguments": {"order_id": "O-1042", "include_items": true}},
+    {"tool": "policy.check", "arguments": {"policy": "returns-v2"}},
+    {"tool": "refunds.draft", "arguments": {"order_id": "O-1042"}}
+  ],
+  "expected_output_contains": ["refund recommendation", "human approval"],
+  "actual_output": "Refund recommendation prepared. Human approval is required before processing.",
+  "latency_ms": 1840,
+  "max_latency_ms": 4000
+}
